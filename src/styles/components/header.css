@@ -1,0 +1,16 @@
+header {
+  background-color: #ff0000;
+}
+
+.tool-tip {
+  background-color: #002163;
+}
+
+
+.tool-tip  .d-flex a {
+    font-weight: 400;
+    font-size: 80%;
+    color: #9A9DA2;
+
+}
+
