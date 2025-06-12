@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer"
 import HomePage from "./components/HomePage";
@@ -9,6 +9,12 @@ import GrantsPage from "./components/GrantsPage";
 import EventsPage from "./components/EventsPage";
 
 function App() {
+
+  const location = useLocation();
+  const noLayoutRoutes = ["/admin"];
+
+  const hideLayout = noLayoutRoutes.includes(location.pathname)
+
   const dummyData = {
     randomNews: [
       {
@@ -34,55 +40,55 @@ function App() {
   };
 
   const dummyProps = {
-  news: [
-    {
-      id: 1,
-      image: "https://via.placeholder.com/800x500",
-      news_title: "Sample News Title One",
-      content: "<p>This is the content of the news item one.</p>",
-      created_at: "2025-06-09T12:00:00Z",
-      council: "Lilongwe"
-    },
-    {
-      id: 2,
-      image: "https://via.placeholder.com/800x500",
-      news_title: "Sample News Title Two",
-      content: "<p>This is the content of the news item two.</p>",
-      created_at: "2025-06-08T10:30:00Z",
-      council: "Blantyre"
-    }
-  ],
-  councils: [
-    {
-      id: 1,
-      council_name: "Lilongwe"
-    },
-    {
-      id: 2,
-      council_name: "Blantyre"
-    }
-  ],
-  randomnews: [
-    {
-      id: 3,
-      image: "https://via.placeholder.com/150",
-      news_title: "Random News A",
-      created_at: "2025-06-07T09:00:00Z",
-      council: "Mzuzu"
-    },
-    {
-      id: 4,
-      image: "https://via.placeholder.com/150",
-      news_title: "Random News B",
-      created_at: "2025-06-06T08:00:00Z",
-      council: "Zomba"
-    }
-  ]
+    news: [
+      {
+        id: 1,
+        image: "https://via.placeholder.com/800x500",
+        news_title: "Sample News Title One",
+        content: "<p>This is the content of the news item one.</p>",
+        created_at: "2025-06-09T12:00:00Z",
+        council: "Lilongwe"
+      },
+      {
+        id: 2,
+        image: "https://via.placeholder.com/800x500",
+        news_title: "Sample News Title Two",
+        content: "<p>This is the content of the news item two.</p>",
+        created_at: "2025-06-08T10:30:00Z",
+        council: "Blantyre"
+      }
+    ],
+    councils: [
+      {
+        id: 1,
+        council_name: "Lilongwe"
+      },
+      {
+        id: 2,
+        council_name: "Blantyre"
+      }
+    ],
+    randomnews: [
+      {
+        id: 3,
+        image: "https://via.placeholder.com/150",
+        news_title: "Random News A",
+        created_at: "2025-06-07T09:00:00Z",
+        council: "Mzuzu"
+      },
+      {
+        id: 4,
+        image: "https://via.placeholder.com/150",
+        news_title: "Random News B",
+        created_at: "2025-06-06T08:00:00Z",
+        council: "Zomba"
+      }
+    ]
   };
 
   return (
     <>
-      <Header />
+      {!hideLayout && <Header />}
       <main>
         <Routes>
           <Route path="/" element={<HomePage {...dummyData} />} />
@@ -92,10 +98,14 @@ function App() {
           <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/events" element={<EventsPage />} />
 
+          {/* ******************** Admin routes can be added here,**************** e.g.:
+          <Route path="/admin" element={<AdminPage />} />
+          */}
+
         </Routes>
       </main>
 
-      <Footer />
+      {!hideLayout && <Footer />}
     </>
   )
 }
