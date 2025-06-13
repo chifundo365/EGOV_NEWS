@@ -1,12 +1,15 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer"
-import HomePage from "./components/HomePage";
-import NewsPage from "./components/NewsPage";
-import LocalServicesPage from "./components/LocalServicesPage";
-import DocumentsPage from "./components/DocumentsPage";
-import GrantsPage from "./components/GrantsPage";
-import EventsPage from "./components/EventsPage";
+import HomePage from "./components/pages/HomePage";
+import NewsPage from "./components/pages/NewsPage";
+import LocalServicesPage from "./components/pages/LocalServicesPage";
+import DocumentsPage from "./components/pages/DocumentsPage";
+import GrantsPage from "./components/pages/GrantsPage";
+import EventsPage from "./components/pages/EventsPage";
+import CouncilsPage from "./components/pages/CouncilsPage";
+import ContactPage from "./components/pages/ContactPage";
+
 
 function App() {
 
@@ -97,6 +100,9 @@ function App() {
           <Route path="/resources" element={<DocumentsPage />} />
           <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/events" element={<EventsPage />} />
+          <Route path="/council" element={<CouncilsPage />}  />"
+          <Route path="/contact" element={<ContactPage />}  />"
+
 
           {/* ******************** Admin routes can be added here,**************** e.g.:
           <Route path="/admin" element={<AdminPage />} />

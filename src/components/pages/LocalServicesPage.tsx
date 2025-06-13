@@ -1,4 +1,5 @@
-import Councils from "./Councils";
+import { FaArrowUp } from "react-icons/fa6";
+import Councils from "../Councils";
 
 const LocalServicesPage = () => {
   const service = {
@@ -14,7 +15,7 @@ const LocalServicesPage = () => {
       It is responsible for managing the operations of the MBS.</p>
     `
   };
-  
+
   return (
     <div className="container-fluid mt-3">
       <div className="container">
@@ -99,6 +100,14 @@ const LocalServicesPage = () => {
           </div>
         </div>
       </div>
+       <a
+              href="#"
+              className="btn btn-primary btn-square back-to-top"
+              style={{ display: "inline" }}
+            >
+              <FaArrowUp />
+            </a>
+
     </div>
   );
 };

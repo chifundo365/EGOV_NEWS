@@ -1,5 +1,5 @@
-import Councils from "./Councils";
-import { image_1, image_2, image_3, image_6 } from "../assets/images";
+import Councils from "../Councils";
+import { image_1, image_2, image_3, image_6 } from "../../assets/images";
 
 import { Link } from "react-router-dom";
 import {
@@ -11,6 +11,7 @@ import {
   FaUserAlt,
   FaUser
 } from "react-icons/fa";
+import { FaArrowUp } from "react-icons/fa6";
 
 const EventsPage = () => {
   // Sample data - replace with your actual data source
@@ -42,12 +43,34 @@ const EventsPage = () => {
       comments: 1,
       author: "Lilongwe Council",
       type: "SPORTS"
+    },
+
+    {
+      id: 6,
+      title: "BasketBall Match",
+      category: "Lilongwe",
+      date: "2024-07-12",
+      time: "14:03 -> 16:03",
+      image: image_6,
+      excerpt:
+        "Contrary to popular belief, Lorem Ipsum is not simply random text...",
+      views: 2,
+      comments: 1,
+      author: "Lilongwe Council",
+      type: "SPORTS"
     }
   ];
 
   const otherEvents = [
     {
       id: 1,
+      title: "Football Match 009",
+      category: "SPORTS",
+      date: "2024-07-13",
+      image: image_6
+    },
+    {
+      id: 2,
       title: "Football Match 009",
       category: "SPORTS",
       date: "2024-07-13",
@@ -93,7 +116,7 @@ const EventsPage = () => {
                       />
                     </div>
                     <div className="col-md-6 d-flex flex-column border bg-white h-100 px-0">
-                      <div className="mt-auto p-4">
+                      <div className="p-4">
                         <div className="mb-2">
                           <span className="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2">
                             {event.category}
@@ -223,6 +246,13 @@ const EventsPage = () => {
           </div>
         </div>
       </div>
+      <a
+              href="#"
+              className="btn btn-primary btn-square back-to-top"
+              style={{ display: "inline" }}
+            >
+              <FaArrowUp />
+            </a>
     </div>
   );
 };

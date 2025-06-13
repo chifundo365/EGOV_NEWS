@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { FaEye, FaComment, FaTag } from "react-icons/fa";
-import { image_6 } from "../assets/images";
+import { image_6 } from "../../assets/images";
+import { FaArrowUp } from "react-icons/fa6";
 
 const NewsPage = () => {
   const latestNews = [
@@ -162,18 +163,25 @@ const NewsPage = () => {
                       style={{ height: "100%" }}
                       className="d-flex align-items-center justify-content-start"
                     >
-                      <div style= {{ width: "65px", height: "100%", backgroundColor:"#34427e" }} className="d-flex align-items-center justify-content-center mr-4">
-                      <FaTag
-                        color="white"
-                        size="20"
+                      <div
                         style={{
+                          width: "65px",
                           height: "100%",
-                          width: "auto",
-                          fontSize: "24px",
-                          padding: "20px",
-                          margin: "0"
+                          backgroundColor: "#34427e"
                         }}
-                      />
+                        className="d-flex align-items-center justify-content-center mr-4"
+                      >
+                        <FaTag
+                          color="white"
+                          size="20"
+                          style={{
+                            height: "100%",
+                            width: "auto",
+                            fontSize: "24px",
+                            padding: "20px",
+                            margin: "0"
+                          }}
+                        />
                       </div>
 
                       <span className="font-weight-medium">
@@ -279,6 +287,13 @@ const NewsPage = () => {
           </div>
         </div>
       </div>
+       <a
+              href="#"
+              className="btn btn-primary btn-square back-to-top"
+              style={{ display: "inline" }}
+            >
+              <FaArrowUp />
+            </a>
     </div>
   );
 };

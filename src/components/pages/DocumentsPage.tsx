@@ -1,4 +1,5 @@
-import Councils from "./Councils";
+import Councils from "../Councils";
+import { FaArrowUp } from "react-icons/fa";
 
 const documents = [
   {
@@ -89,6 +90,13 @@ const DocumentsPage = () => {
           </div>
         </div>
       </div>
+      <a
+              href="#"
+              className="btn btn-primary btn-square back-to-top"
+              style={{ display: "inline" }}
+            >
+              <FaArrowUp />
+            </a>
     </div>
   );
 };
