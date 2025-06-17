@@ -1,7 +1,57 @@
 import { FaArrowUp } from "react-icons/fa";
+import { image_1, image_2, image_3 } from "../../assets/images";
 
 const HomePage = ({
-  randomNews = [],
+  // ...existing code...
+
+  // Example dummy data for randomNews
+  randomNews = [
+    {
+      id: 1,
+      title: "Government Launches New Digital Services Portal",
+      date: "2025-06-10",
+      summary:
+        "The Ministry of Information has unveiled a new portal to streamline access to public services online.",
+      link: "/news/1",
+      image: image_1
+    },
+    {
+      id: 2,
+      title: "Local Council Approves Road Rehabilitation Project",
+      date: "2025-06-12",
+      summary:
+        "A major road rehabilitation project has been approved to improve transportation in rural areas.",
+      link: "/news/2",
+      image: image_2
+    },
+    {
+      id: 3,
+      title: "Public Health Campaign Sees High Turnout",
+      date: "2025-06-14",
+      summary:
+        "Thousands participated in the annual health awareness campaign across the country.",
+      link: "/news/3",
+      image: image_1
+    },
+    {
+      id: 4,
+      title: "Education Grants Announced for Underprivileged Students",
+      date: "2025-06-15",
+      summary:
+        "The government has announced new grants to support students from low-income families.",
+      link: "/news/4",
+      image: image_2
+    },
+    {
+      id: 5,
+      title: "Environmental Initiative Receives International Recognition",
+      date: "2025-06-16",
+      summary:
+        "A local environmental project has been recognized for its impact on sustainable development.",
+      link: "/news/5",
+      image: image_3
+    }
+  ],
   recentNews = [],
   councils = [],
   events = [],

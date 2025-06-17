@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer"
 import HomePage from "./components/pages/HomePage";
 import NewsPage from "./components/pages/NewsPage";
+import NewsDetailPage from "./components/pages/NewsDetailPage";
 import LocalServicesPage from "./components/pages/LocalServicesPage";
 import DocumentsPage from "./components/pages/DocumentsPage";
 import GrantsPage from "./components/pages/GrantsPage";
@@ -100,8 +101,9 @@ function App() {
           <Route path="/resources" element={<DocumentsPage />} />
           <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/council" element={<CouncilsPage />}  />"
-          <Route path="/contact" element={<ContactPage />}  />"
+          <Route path="/councils" element={<CouncilsPage />}  />"
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/news/:id" element={<NewsDetailPage />} />
 
 
           {/* ******************** Admin routes can be added here,**************** e.g.:
