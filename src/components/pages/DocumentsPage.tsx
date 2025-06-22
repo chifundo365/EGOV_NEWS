@@ -1,20 +1,57 @@
+import { useEffect, useState } from "react";
 import Councils from "../Councils";
 import { FaArrowUp } from "react-icons/fa";
+import { getDocuments } from "../../services/api";
+import { MdOutlineFileCopy } from "react-icons/md";
 
-const documents = [
-  {
-    title: "List Of Council",
-    uploadedAt: "11-Jul-24",
-    fileUrl: "uploads/files/test1720685340.pdf"
-  },
-  {
-    title: "Resource Example",
-    uploadedAt: "11-Jul-24",
-    fileUrl: "uploads/files/test1720685278.pdf"
-  }
-];
+
+type Document = {
+  _id: string;
+  title: string;
+  description: string;
+  fileUrl: string;
+  fileType: string;
+  fileSize: number;
+  council: {
+    _id: string;
+    name: string;
+  };
+  uploadedBy: {
+    _id: string;
+    userName: string;
+    userEmail: string;
+  };
+  isPublic: boolean;
+  createdAt: string; 
+  updatedAt: string;
+  __v: number;
+};
 
 const DocumentsPage = () => {
+  const [documents, setDocuments] = useState<Document[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [errorLoading, setErrorLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    getDocuments()
+      .then(setDocuments)
+      .catch(() => {
+        setErrorLoading(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading)
+    return <p className="mt-3 text-center text-black">Loading Documents...</p>;
+  if (errorLoading)
+    return (
+      <p className="mt-3 text-black text-center">
+        Error loading documents. Please try again later.
+      </p>
+    );
+
   return (
     <div className="container-fluid mt-3">
       <div className="container">
@@ -27,7 +64,7 @@ const DocumentsPage = () => {
                   <h4 className="m-0 text-uppercase font-weight-bold">
                     Documents -&gt; All
                   </h4>
-                  <a
+                  <a download={true}
                     className="text-secondary font-weight-medium text-decoration-none"
                     href="#"
                   />
@@ -41,17 +78,13 @@ const DocumentsPage = () => {
                     className="d-flex align-items-center bg-white mb-3"
                     style={{ height: "110px" }}
                   >
-                    <img
-                      className="img-fluid"
-                      src="https://egovnews.online/img/file_placeholder.jpg"
-                      width="10%"
-                      alt=""
-                    />
+                    <MdOutlineFileCopy size={50} />
+
                     <div className="w-100 h-100 px-3 d-flex flex-column justify-content-center border border-left-0">
                       <div className="mb-2">
                         <a className="text-body" href="#">
                           <small>
-                            Uploaded : {doc.uploadedAt}
+                            Uploaded : {doc.createdAt}
                           </small>
                         </a>
                       </div>
@@ -91,12 +124,12 @@ const DocumentsPage = () => {
         </div>
       </div>
       <a
-              href="#"
-              className="btn btn-primary btn-square back-to-top"
-              style={{ display: "inline" }}
-            >
-              <FaArrowUp />
-            </a>
+        href="#"
+        className="btn btn-primary btn-square back-to-top"
+        style={{ display: "inline" }}
+      >
+        <FaArrowUp />
+      </a>
     </div>
   );
 };

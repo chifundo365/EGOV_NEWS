@@ -8,7 +8,7 @@ import {
   FaSearch
 } from 'react-icons/fa';
 import { FaGooglePlusG } from 'react-icons/fa6';
-import "../styles/components/header.css"; // Assuming you have a CSS file for styles
+import "../styles/components/header.css"; 
 
 const Header = () => {
   const location = useLocation();
@@ -103,7 +103,7 @@ const Header = () => {
               <Link to="/resources" className={`nav-item nav-link ${isActive('/resources')}`}>Documents</Link>
               <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`}>Grants</Link>
               <Link to="/events" className={`nav-item nav-link ${isActive('/events')}`}>Events</Link>
-              <Link to="/councils" className={`nav-item nav-link ${isActive('/council')}`}>Councils</Link>
+              <Link to="/councils" className={`nav-item nav-link ${isActive('/councils')}`}>Councils</Link>
               <Link to="/contact" className={`nav-item nav-link ${isActive('/contact')}`}>Contact</Link>
             </div>
             <div className="input-group ml-auto d-none d-lg-flex" style={{ width: '100%', maxWidth: '300px' }}>

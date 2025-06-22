@@ -9,6 +9,7 @@ import DocumentsPage from "./components/pages/DocumentsPage";
 import GrantsPage from "./components/pages/GrantsPage";
 import EventsPage from "./components/pages/EventsPage";
 import CouncilsPage from "./components/pages/CouncilsPage";
+import CouncilDetailPage from "./components/pages/CouncilDetailPage"
 import ContactPage from "./components/pages/ContactPage";
 
 
@@ -101,14 +102,12 @@ function App() {
           <Route path="/resources" element={<DocumentsPage />} />
           <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/events" element={<EventsPage />} />
-          <Route path="/councils" element={<CouncilsPage />}  />"
+  
+          <Route path="/councils" element={<CouncilsPage />} />"
+          <Route path="/councils/:id" element={<CouncilDetailPage />} />
+  
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/news/:id" element={<NewsDetailPage />} />
-
-
-          {/* ******************** Admin routes can be added here,**************** e.g.:
-          <Route path="/admin" element={<AdminPage />} />
-          */}
 
         </Routes>
       </main>

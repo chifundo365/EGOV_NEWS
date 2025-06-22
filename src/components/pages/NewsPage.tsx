@@ -1,50 +1,27 @@
 import { Link } from "react-router-dom";
-import { FaEye, FaComment, FaTag } from "react-icons/fa";
+import { FaEye, FaComment, FaTag, FaUserCircle } from "react-icons/fa";
 import { image_6 } from "../../assets/images";
 import { FaArrowUp } from "react-icons/fa6";
+import { useEffect, useState } from "react";
+import { getNews } from "../../services/api";
+
+type NewsPost = {
+  _id: string;
+  title: string;
+  content: string;
+  images: string[];
+  council: string;
+  postedBy: {
+    _id: string;
+    userName: string;
+    userEmail: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+};
 
 const NewsPage = () => {
-  const latestNews = [
-    {
-      id: 4,
-      title: "FootBall Match at Mzuzu Stadium",
-      category: "Business",
-      date: "10-Jul-24",
-      image: image_6,
-      excerpt:
-        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout...",
-      views: 15,
-      comments: 3,
-      author: "Mzimba Council"
-    },
-    {
-      id: 5,
-      title: "FootBall Match at Mzuzu Stadium",
-      category: "Business",
-      date: "10-Jul-24",
-      image: image_6,
-      excerpt:
-        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout...",
-      views: 15,
-      comments: 3,
-      author: "Mzimba Council"
-    },
-
-    {
-      id: 6,
-      title: "FootBall Match at Mzuzu Stadium",
-      category: "Business",
-      date: "10-Jul-24",
-      image: "uploads/news/news-800x500-11720592309.jpg",
-      excerpt:
-        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout...",
-      views: 15,
-      comments: 3,
-      author: "Mzimba Council"
-    }
-    // Add other news items similarly
-  ];
-
   const otherNews = [
     {
       id: 1,
@@ -67,8 +44,34 @@ const NewsPage = () => {
     "Travel"
   ];
 
+  const [latestNews, setLatestNews] = useState<NewsPost[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [errorLoading, setErrorLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    getNews()
+      .then(setLatestNews)
+      .catch(() => {
+        setErrorLoading(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading)
+    return (
+      <p className="mt-3 text-center text-black">Loading Latest News...</p>
+    );
+  if (errorLoading)
+    return (
+      <p className="mt-3 text-black text-center">
+        Error loading Latest news. Please try refershing your browser.
+      </p>
+    );
+
   return (
-    <div className="container-fluid mt-3">
+    <div className="container-fluid mt-4">
       <div className="container">
         <div className="row">
           {/* Main News Column */}
@@ -83,46 +86,45 @@ const NewsPage = () => {
               </div>
 
               {latestNews.map(news =>
-                <div className="col-lg-6" key={news.id}>
+                <div className="col-lg-6" key={news._id}>
                   <div className="position-relative mb-3">
                     <img
                       className="img-fluid w-100"
-                      src={news.image}
+                      src={image_6}
                       alt={news.title}
                       style={{ objectFit: "cover", height: "250px" }}
                     />
                     <div className="bg-white border border-top-0 p-4">
                       <div className="mb-2">
                         <span className="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2">
-                          {news.category}
+                          {"Business"}{" "}
+                          {/*Category -  currently unvailable from backend*/}
                         </span>
                         <span className="text-body">
                           <small>
-                            {news.date}
+                            {news.createdAt}
                           </small>
                         </span>
                       </div>
                       <Link
                         className="h4 d-block mb-3 text-secondary text-uppercase font-weight-bold"
-                        to={`/news/${news.id}`}
+                        to={`/news/${news._id}`}
                       >
                         {news.title}
                       </Link>
                       <p className="m-0">
-                        {news.excerpt}
+                        {news.content}
                       </p>
                     </div>
                     <div className="d-flex justify-content-between bg-white border border-top-0 p-4">
                       <div className="d-flex align-items-center">
-                        <img
+                        <FaUserCircle
+                          color="#9abadf"
                           className="rounded-circle mr-2"
-                          src="img/profile.png"
-                          width="25"
-                          height="25"
-                          alt="Author"
+                          style={{ width: "25px", height: "25px" }}
                         />
                         <small>
-                          {news.author}
+                          {news.postedBy.userName || "Unknown Author"}
                         </small>
                       </div>
                       <div className="d-flex align-items-center">
@@ -287,13 +289,13 @@ const NewsPage = () => {
           </div>
         </div>
       </div>
-       <a
-              href="#"
-              className="btn btn-primary btn-square back-to-top"
-              style={{ display: "inline" }}
-            >
-              <FaArrowUp />
-            </a>
+      <a
+        href="#"
+        className="btn btn-primary btn-square back-to-top"
+        style={{ display: "inline" }}
+      >
+        <FaArrowUp />
+      </a>
     </div>
   );
 };
