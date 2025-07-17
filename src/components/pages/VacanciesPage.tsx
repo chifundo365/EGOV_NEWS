@@ -1,19 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowUp } from "react-icons/fa6";
+import { FaBriefcase } from "react-icons/fa";
 import Councils from "../Councils";
 import { getVacancies } from "../../services/api";
 import { GrowingSpinner } from "../spinners";
-import { image_6 } from "../../assets/images";
+import ErrorAlert from "../ErrorAlert";
 
-// const vacancies = [
-//   {
-//     title: "Content Manager",
-//     council: "Mzimba",
-//     closingDate: "2024-08-02",
-//     link: "vacancies/1"
-//   }
-// ];
 
 type Vacancy = {
   _id: string;
@@ -39,36 +32,36 @@ type Vacancy = {
 
 export default function VacanciesPage() {
   const [vacancies, setVacancies] = useState<Vacancy[]>([]);
+  const [fetching, setFetching] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorLoading, setErrorLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(true), 300);
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+
+    setFetching(true);
+
+    delayTimer = setTimeout(() => setLoading(true), 300);
+
     getVacancies()
       .then(data => {
         setVacancies(data);
-        setLoading(false);
       })
       .catch(error => {
         console.error("Error fetching vacancies:", error);
         setErrorLoading(true);
+      }).finally(() => {
+        setFetching(false);
         setLoading(false);
-      })
-      
-      .finally(() => {
-        setLoading(false);
+        if (delayTimer) clearTimeout(delayTimer);
       });
-
-    return () => clearTimeout(timer);
   }, []);
 
-  if (loading)
+  if ( fetching && loading)
     return <GrowingSpinner />;
   if (errorLoading)
     return (
-      <p className="mt-3 text-black text-center">
-        Error loading Latest Vacancies. Please try refershing your browser.
-      </p>
+     <ErrorAlert message="Failed to load vacancies. Please try again later." />
     );
 
   return (
@@ -92,11 +85,9 @@ export default function VacanciesPage() {
                     className="d-flex align-items-center bg-white mb-3"
                     style={{ height: "110px" }}
                   >
-                    <img
-                      className="img-fluid"
-                      src={image_6}
-                      alt=""
-                      width="20%"
+                    <FaBriefcase
+                      className="text-primary ml-3"
+                      style={{ fontSize: "2rem" }}  
                     />
                     <div className="w-100 h-100 px-3 d-flex flex-column justify-content-center border border-left-0">
                       <div className="mb-2">

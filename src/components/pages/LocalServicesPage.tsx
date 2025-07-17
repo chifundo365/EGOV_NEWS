@@ -1,20 +1,59 @@
-import { FaArrowUp } from "react-icons/fa6";
+import { FaArrowUp, FaBuilding } from "react-icons/fa6";
 import Councils from "../Councils";
+import { useEffect, useState } from "react";
+import { getLocalServices } from "../../services/api";
+import { GrowingSpinner } from "../spinners";
+import ErrorAlert from "../ErrorAlert";
+
+type LocalService = {
+  _id: string;
+  service_name: string;
+  description: string;
+  category: string;
+  website_url: string;
+  contact_email: string;
+  contact_phone: string;
+  council: {
+    _id: string;
+    name: string;
+  };
+  uploaded_by: string;
+  __v: number;
+};
 
 const LocalServicesPage = () => {
-  const service = {
-    image: "uploads/localservices/mbs1720705125.png",
-    created_at: "2024-07-11",
-    name: "Malawi Bureau of standards",
-    url_link: "https://mbsmw.org/",
-    description: `
-      <p>The Malawi Bureau of Standards (MBS) is a statutory organization established in 1972 by an Act of Parliament (Cap 51:02) of the Laws of Malawi (Amended as Act No 14 of 2012),
-      with a mandate to promote metrology, standardization and quality assurance of commodities and of the manufacture, production, processing or treatment thereof;
-      and further to provide for matters incidental to, or connected with standardization.
-      The MBS is governed by a Board of Directors, the MBS Board, which is appointed by Government.
-      It is responsible for managing the operations of the MBS.</p>
-    `
-  };
+  const [localServices, setLocalServices] = useState<LocalService[]>([]);
+  const [fetching, setFetching] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [errorLoading, setErrorLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+
+    setFetching(true);
+
+    delayTimer = setTimeout(() => setLoading(true), 300);
+
+    getLocalServices()
+      .then((data) => {
+        setLocalServices(data);
+      })
+      .catch((error) => {
+        console.error("Error fetching vacancies:", error);
+        setErrorLoading(true);
+      })
+      .finally(() => {
+        setFetching(false);
+        setLoading(false);
+        if (delayTimer) clearTimeout(delayTimer);
+      });
+  }, []);
+
+  if (fetching && loading) return <GrowingSpinner />;
+  if (errorLoading)
+    return (
+      <ErrorAlert message="Failed to load vacancies. Please try again later." />
+    );
 
   return (
     <div className="container-fluid mt-3">
@@ -35,55 +74,67 @@ const LocalServicesPage = () => {
                 </div>
               </div>
 
-              <div className="col-lg-12">
-                <div className="d-flex align-items-center bg-white mb-3">
-                  <img
-                    className="img-fluid"
-                    src={service.image}
-                    width="10%"
-                    alt=""
-                  />
-                  <div className="w-100 h-100 px-3 d-flex flex-column justify-content-center border border-left-0">
-                    <div className="mb-2">
-                      <a className="text-body" href="#">
-                        <small>
-                          Created:{" "}
-                          {new Date(
-                            service.created_at
-                          ).toLocaleDateString("en-GB", {
-                            day: "2-digit",
-                            month: "short",
-                            year: "2-digit"
-                          })}
-                        </small>
-                      </a>
-                    </div>
-                    <a
-                      target="__blank"
-                      className="h6 m-0 text-secondary text-uppercase font-weight-bold"
-                      href={service.url_link}
+              {localServices.length === 0 && (
+                <div className="col-12">
+                  <p>No local services found.</p>
+                </div>
+              )}
+
+              {localServices.map((service) => (
+                <div className="col-lg-12" key={service._id}>
+                  <div className="d-flex align-items-center bg-white mb-3 p-3 border rounded">
+                    <div
+                      className="mr-3"
+                      style={{ fontSize: "2rem", color: "#007bff" }}
                     >
-                      {service.name}
-                    </a>
-                    <div className="mb-2">
-                      <i className="text-body">
-                        <small
-                          dangerouslySetInnerHTML={{
-                            __html: service.description
-                          }}
-                        />
-                      </i>
+                      <FaBuilding />
+                    </div>
+                    <div className="w-100 h-100 d-flex flex-column justify-content-center">
+                      <div className="mb-2">
+                        <span className="text-body">
+                          <small>
+                            Category: {service.category} | Council:{" "}
+                            {service.council.name}
+                          </small>
+                        </span>
+                      </div>
                       <a
-                        target="__blank"
-                        className="badge badge-primary text-uppercase font-weight-semi-bold p-1 mr-2"
-                        href={service.url_link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="h6 m-0 text-secondary text-uppercase font-weight-bold"
+                        href={service.website_url}
                       >
-                        Open
+                        {service.service_name}
                       </a>
+                      <div className="mb-2">
+                        <i className="text-body">
+                          <small
+                            dangerouslySetInnerHTML={{
+                              __html: service.description,
+                            }}
+                          />
+                        </i>
+                      </div>
+                      <div>
+                        <span className="mr-3">
+                          <strong>Email:</strong> {service.contact_email}
+                        </span>
+                        <span>
+                          <strong>Phone:</strong> {service.contact_phone}
+                        </span>
+                        <a
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="badge badge-primary text-uppercase font-weight-semi-bold p-1 ml-3"
+                          href={service.website_url}
+                        >
+                          Visit Website
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -100,14 +151,13 @@ const LocalServicesPage = () => {
           </div>
         </div>
       </div>
-       <a
-              href="#"
-              className="btn btn-primary btn-square back-to-top"
-              style={{ display: "inline" }}
-            >
-              <FaArrowUp />
-            </a>
-
+      <a
+        href="#"
+        className="btn btn-primary btn-square back-to-top"
+        style={{ display: "inline" }}
+      >
+        <FaArrowUp />
+      </a>
     </div>
   );
 };
