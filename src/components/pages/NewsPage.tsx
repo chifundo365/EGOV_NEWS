@@ -90,7 +90,7 @@ const NewsPage = () => {
                   <div className="position-relative mb-3">
                     <img
                       className="img-fluid w-100"
-                      src={image_6}
+                      src={news.images[0]}
                       alt={news.title}
                       style={{ objectFit: "cover", height: "250px" }}
                     />

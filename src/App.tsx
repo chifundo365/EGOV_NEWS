@@ -6,11 +6,13 @@ import NewsPage from "./components/pages/NewsPage";
 import NewsDetailPage from "./components/pages/NewsDetailPage";
 import LocalServicesPage from "./components/pages/LocalServicesPage";
 import DocumentsPage from "./components/pages/DocumentsPage";
-import GrantsPage from "./components/pages/GrantsPage";
+import GrantsPage from "./components/pages/VacanciesPage";
 import EventsPage from "./components/pages/EventsPage";
 import CouncilsPage from "./components/pages/CouncilsPage";
 import CouncilDetailPage from "./components/pages/CouncilDetailPage"
 import ContactPage from "./components/pages/ContactPage";
+import JobApplicationPage from "./components/pages/JobApplicationPage";
+import VacancyDetailPage from "./components/pages/VacanciesDetailPage";
 
 
 function App() {
@@ -100,7 +102,6 @@ function App() {
           <Route path="/news" element={<NewsPage {...dummyProps} />} />
           <Route path="/local_services" element={<LocalServicesPage />} />
           <Route path="/resources" element={<DocumentsPage />} />
-          <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/events" element={<EventsPage />} />
   
           <Route path="/councils" element={<CouncilsPage />} />"
@@ -108,6 +109,9 @@ function App() {
   
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/news/:id" element={<NewsDetailPage />} />
+
+          <Route path="/vacancies" element={<GrantsPage />} />
+          <Route path="/vacancies/:id" element={<VacancyDetailPage />} />
 
         </Routes>
       </main>

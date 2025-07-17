@@ -41,3 +41,14 @@ export const getNews = async () => {
 export const getNewsById = async (newsId: string) => {
   return await fetchData(`posts/${newsId}`);
 };
+
+
+
+// Vacancies
+export const getVacancies = async () => {
+  return await fetchData("jobs/public");
+};
+
+export const getVacancyById = async (vacancyId: string) => {
+  return await fetchData(`jobs/public/${vacancyId}`);
+};

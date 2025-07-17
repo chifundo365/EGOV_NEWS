@@ -101,7 +101,7 @@ const Header = () => {
               <Link to="/news" className={`nav-item nav-link ${isActive('/news')}`}>News</Link>
               <Link to="/local_services" className={`nav-item nav-link ${isActive('/local_services')}`}>Local Services</Link>
               <Link to="/resources" className={`nav-item nav-link ${isActive('/resources')}`}>Documents</Link>
-              <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`}>Grants</Link>
+              <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`}>Vacancies</Link>
               <Link to="/events" className={`nav-item nav-link ${isActive('/events')}`}>Events</Link>
               <Link to="/councils" className={`nav-item nav-link ${isActive('/councils')}`}>Councils</Link>
               <Link to="/contact" className={`nav-item nav-link ${isActive('/contact')}`}>Contact</Link>
