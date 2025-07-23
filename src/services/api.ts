@@ -56,5 +56,5 @@ export const getVacancyById = async (vacancyId: string) => {
 
 // local services
 export const getLocalServices = async () => {
-  return await fetchData("services");
+ return await fetchData("services");
 }

@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { getLocalServices } from "../../services/api";
 import { GrowingSpinner } from "../spinners";
 import ErrorAlert from "../ErrorAlert";
+import NoDataFound from "../NoDataFound";
+
+type Council = {
+  _id: string;
+  name: string;
+};
 
 type LocalService = {
   _id: string;
@@ -13,19 +19,20 @@ type LocalService = {
   website_url: string;
   contact_email: string;
   contact_phone: string;
-  council: {
-    _id: string;
-    name: string;
-  };
+  council: Council;
   uploaded_by: string;
   __v: number;
 };
 
-const LocalServicesPage = () => {
+const LocalServicesPage: React.FC = () => {
   const [localServices, setLocalServices] = useState<LocalService[]>([]);
   const [fetching, setFetching] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [errorLoading, setErrorLoading] = useState<boolean>(false);
+  const [showFilterbox, setShowFilterBox] = useState<boolean>(false);
+  const [selectedCouncilId, setSelectedCouncilId] = useState<string | null>(
+    null
+  );
 
   useEffect(() => {
     let delayTimer: ReturnType<typeof setTimeout> | null = null;
@@ -35,10 +42,11 @@ const LocalServicesPage = () => {
     delayTimer = setTimeout(() => setLoading(true), 300);
 
     getLocalServices()
-      .then((data) => {
+      .then((data: LocalService[]) => {
         setLocalServices(data);
+        data.length && setShowFilterBox(true);
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         console.error("Error fetching local-services:", error);
         setErrorLoading(true);
       })
@@ -54,6 +62,18 @@ const LocalServicesPage = () => {
     return (
       <ErrorAlert message="Failed to load local services. Please try again later." />
     );
+
+  const filteredLocalServices = selectedCouncilId
+    ? localServices.filter((service: LocalService) => {
+        service.council._id === selectedCouncilId;
+      })
+    : localServices;
+
+  const uniqueCouncils: Council[] = localServices
+    .map((l: LocalService) => l.council)
+    .filter((council: Council, index: number, arr: Council[]) => {
+      return index === arr.findIndex((c: Council) => c.name === council.name);
+    });
 
   return (
     <div className="container-fluid mt-3">
@@ -76,11 +96,11 @@ const LocalServicesPage = () => {
 
               {localServices.length === 0 && (
                 <div className="col-12">
-                  <p>No local services found.</p>
+                  <NoDataFound message="No Local Services Found" />
                 </div>
               )}
 
-              {localServices.map((service) => (
+              {filteredLocalServices.map((service: LocalService) => (
                 <div className="col-lg-12" key={service._id}>
                   <div className="d-flex align-items-center bg-white mb-3 p-3 border rounded">
                     <div
@@ -92,9 +112,13 @@ const LocalServicesPage = () => {
                     <div className="w-100 h-100 d-flex flex-column justify-content-center">
                       <div className="mb-2 ">
                         <span className="text-body">
-                         
-                            <small className="badge badge-primary text-body text-uppercase font-weight-semi-bold p-1 ml-3">{service.category}</small>
-                            <small className="ml-3 badge text-white btn-secondary"> {  service.council.name}</small>
+                          <small className="badge badge-primary text-body text-uppercase font-weight-semi-bold p-1 ml-3">
+                            {service.category}
+                          </small>
+                          <small className="ml-3 badge text-white btn-secondary">
+                            {" "}
+                            {service.council.name}
+                          </small>
                         </span>
                       </div>
                       <a
@@ -138,16 +162,22 @@ const LocalServicesPage = () => {
           </div>
 
           {/* Councils Sidebar */}
-          <div className="col-lg-4">
-            <div className="mb-3">
-              <div className="section-title mb-0">
-                <h4 className="m-0 text-uppercase font-weight-bold">
-                  Filter By Council
-                </h4>
+          {showFilterbox && (
+            <div className="col-lg-4">
+              <div className="mb-3">
+                <div className="section-title mb-0">
+                  <h4 className="m-0 text-uppercase font-weight-bold">
+                    Filter By Council
+                  </h4>
+                </div>
+                <Councils
+                  councils={uniqueCouncils}
+                  selectedCouncilId={selectedCouncilId}
+                  onSelectCouncil={(id) => setSelectedCouncilId(id)}
+                />
               </div>
-              <Councils />
             </div>
-          </div>
+          )}
         </div>
       </div>
       <a
