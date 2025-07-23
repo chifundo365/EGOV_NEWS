@@ -10,7 +10,7 @@ const fetchData = async (endpoint: string) => {
     }
     return response.data.data;
   } catch (error) {
-    console.error("Error Fetchinga Data:", error);
+    console.error("Error Fetchinga Data :", error);
     throw error;
   }
 };

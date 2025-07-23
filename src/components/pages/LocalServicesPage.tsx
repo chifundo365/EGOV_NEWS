@@ -39,7 +39,7 @@ const LocalServicesPage = () => {
         setLocalServices(data);
       })
       .catch((error) => {
-        console.error("Error fetching vacancies:", error);
+        console.error("Error fetching local-services:", error);
         setErrorLoading(true);
       })
       .finally(() => {
@@ -52,7 +52,7 @@ const LocalServicesPage = () => {
   if (fetching && loading) return <GrowingSpinner />;
   if (errorLoading)
     return (
-      <ErrorAlert message="Failed to load vacancies. Please try again later." />
+      <ErrorAlert message="Failed to load local services. Please try again later." />
     );
 
   return (
@@ -90,12 +90,11 @@ const LocalServicesPage = () => {
                       <FaBuilding />
                     </div>
                     <div className="w-100 h-100 d-flex flex-column justify-content-center">
-                      <div className="mb-2">
+                      <div className="mb-2 ">
                         <span className="text-body">
-                          <small>
-                            Category: {service.category} | Council:{" "}
-                            {service.council.name}
-                          </small>
+                         
+                            <small className="badge badge-primary text-body text-uppercase font-weight-semi-bold p-1 ml-3">{service.category}</small>
+                            <small className="ml-3 badge text-white btn-secondary"> {  service.council.name}</small>
                         </span>
                       </div>
                       <a
@@ -107,7 +106,7 @@ const LocalServicesPage = () => {
                         {service.service_name}
                       </a>
                       <div className="mb-2">
-                        <i className="text-body">
+                        <i className="text-primary">
                           <small
                             dangerouslySetInnerHTML={{
                               __html: service.description,
