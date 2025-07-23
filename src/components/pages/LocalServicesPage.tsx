@@ -44,7 +44,7 @@ const LocalServicesPage: React.FC = () => {
     getLocalServices()
       .then((data: LocalService[]) => {
         setLocalServices(data);
-        data.length && setShowFilterBox(true);
+        if (data.length) setShowFilterBox(true);
       })
       .catch((error: unknown) => {
         console.error("Error fetching local-services:", error);
@@ -65,7 +65,7 @@ const LocalServicesPage: React.FC = () => {
 
   const filteredLocalServices = selectedCouncilId
     ? localServices.filter((service: LocalService) => {
-        service.council._id === selectedCouncilId;
+       return  service.council._id === selectedCouncilId;
       })
     : localServices;
 
