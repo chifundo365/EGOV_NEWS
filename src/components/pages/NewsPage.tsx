@@ -1,25 +1,39 @@
-import { Link } from "react-router-dom";
-import { FaEye, FaComment, FaTag, FaUserCircle } from "react-icons/fa";
-import { image_6 } from "../../assets/images";
-import { FaArrowUp } from "react-icons/fa6";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FaEye, FaComment, FaUserCircle } from "react-icons/fa";
+import { image_6 } from "../../assets/images";
 import { getNews } from "../../services/api";
+import { GrowingSpinner } from "../Spinners";
+import ErrorAlert from "../ErrorAlert";
+import NoDataFound from "../NoDataFound";
+import { CouncilListFilter } from "../Councils";
+import BackToTop from "../BackToTop";
 
-type NewsPost = {
+type Council = {
+  _id: string;
+  name: string;
+};
+
+export type NewsPost = {
+  views: number;
+  comments: number;
   _id: string;
   title: string;
   content: string;
   images: string[];
-  council: string;
+  council: Council;
   postedBy: {
     _id: string;
     userName: string;
     userEmail: string;
   };
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string; // ISO date string
+  updatedAt: string; // ISO date string
   __v: number;
+  created_at: string | null; // nullable field
 };
+
+const tags = ["Business", "Education", "Health", "Environment", "Technology"];
 
 const NewsPage = () => {
   const otherNews = [
@@ -32,42 +46,53 @@ const NewsPage = () => {
     }
   ];
 
-  const councils = ["Nkhata Bay", "Kalonga", "Chitipa", "Rumphi", "Mzimba"];
-  const tags = [
-    "Politics",
-    "Business",
-    "Corporate",
-    "Health",
-    "Education",
-    "Science",
-    "Foods",
-    "Travel"
-  ];
-
   const [latestNews, setLatestNews] = useState<NewsPost[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [fetching, setFetching] = useState<boolean>(false);
   const [errorLoading, setErrorLoading] = useState<boolean>(false);
-
+  const [showFilterbox, setShowFilterBox] = useState<boolean>(false);
+  const [selectedCouncilId, setSelectedCouncilId] = useState<string | null>(
+    null
+  );
   useEffect(() => {
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+
+    setFetching(true);
+
+    delayTimer = setTimeout(() => setLoading(true), 300);
+
     getNews()
-      .then(setLatestNews)
+      .then((data: NewsPost[]) => {
+        setLatestNews(data);
+        if (data.length) setShowFilterBox(true);
+      })
       .catch(() => {
         setErrorLoading(true);
       })
       .finally(() => {
+        setFetching(false);
         setLoading(false);
+        if (delayTimer) clearTimeout(delayTimer);
       });
   }, []);
 
-  if (loading)
-    return (
-      <p className="mt-3 text-center text-black">Loading Latest News...</p>
-    );
+  if (fetching && loading) return <GrowingSpinner />;
   if (errorLoading)
     return (
-      <p className="mt-3 text-black text-center">
-        Error loading Latest news. Please try refershing your browser.
-      </p>
+      <ErrorAlert message="Failed to load local services. Please try again later." />
+    );
+
+  const filteredLatestNews = selectedCouncilId
+    ? latestNews.filter((news: NewsPost) => {
+        return news.council._id === selectedCouncilId;
+      })
+    : latestNews;
+
+  const uniqueCouncils: Council[] = latestNews
+    .map((news: NewsPost) => news.council)
+    .filter(
+      (council, index, self) =>
+        index === self.findIndex(c => c.name === council.name)
     );
 
   return (
@@ -85,7 +110,12 @@ const NewsPage = () => {
                 </div>
               </div>
 
-              {latestNews.map(news =>
+              {latestNews.length === 0 &&
+                <div className="col-12">
+                  <NoDataFound message="Latest News Not Found" />
+                </div>}
+
+              {filteredLatestNews.map(news =>
                 <div className="col-lg-6" key={news._id}>
                   <div className="position-relative mb-3">
                     <img
@@ -130,11 +160,11 @@ const NewsPage = () => {
                       <div className="d-flex align-items-center">
                         <small className="ml-3">
                           <FaEye className="mr-2" />
-                          {news.views}
+                          {news.views || 43434}
                         </small>
                         <small className="ml-3">
                           <FaComment className="mr-2" />
-                          {news.comments}
+                          {news.comments || 0}
                         </small>
                       </div>
                     </div>
@@ -145,54 +175,20 @@ const NewsPage = () => {
           </div>
 
           {/* Sidebar Column */}
+          {/* Council Filter */}
           <div className="col-lg-4">
-            {/* Council Filter */}
             <div className="mb-3">
               <div className="section-title mb-0">
                 <h4 className="m-0 text-uppercase font-weight-bold">
                   Filter By Council
                 </h4>
               </div>
-              <div className="bg-white border border-top-0 p-3">
-                {councils.map((council, index) =>
-                  <Link
-                    key={index}
-                    to=""
-                    className="d-block w-100 text-white text-decoration-none mb-3"
-                    style={{ background: "#39569E" }}
-                  >
-                    <div
-                      style={{ height: "100%" }}
-                      className="d-flex align-items-center justify-content-start"
-                    >
-                      <div
-                        style={{
-                          width: "65px",
-                          height: "100%",
-                          backgroundColor: "#34427e"
-                        }}
-                        className="d-flex align-items-center justify-content-center mr-4"
-                      >
-                        <FaTag
-                          color="white"
-                          size="20"
-                          style={{
-                            height: "100%",
-                            width: "auto",
-                            fontSize: "24px",
-                            padding: "20px",
-                            margin: "0"
-                          }}
-                        />
-                      </div>
-
-                      <span className="font-weight-medium">
-                        {council}
-                      </span>
-                    </div>
-                  </Link>
-                )}
-              </div>
+              {showFilterbox &&
+                <CouncilListFilter
+                  councils={uniqueCouncils}
+                  selectedCouncilId={selectedCouncilId}
+                  onSelectCouncil={id => setSelectedCouncilId(id)}
+                />}
             </div>
 
             {/* Other News */}
@@ -289,13 +285,7 @@ const NewsPage = () => {
           </div>
         </div>
       </div>
-      <a
-        href="#"
-        className="btn btn-primary btn-square back-to-top"
-        style={{ display: "inline" }}
-      >
-        <FaArrowUp />
-      </a>
+      <BackToTop />
     </div>
   );
 };

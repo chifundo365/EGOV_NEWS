@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import Councils from "../Councils";
-import { FaArrowUp } from "react-icons/fa";
+import { CouncilListFilter } from "../Councils";
 import { getDocuments } from "../../services/api";
 import { MdOutlineFileCopy } from "react-icons/md";
-
+import ErrorAlert from "../ErrorAlert";
+import { GrowingSpinner } from "../Spinners";
+import BackToTop from "../BackToTop";
 
 type Document = {
   _id: string;
@@ -22,7 +23,7 @@ type Document = {
     userEmail: string;
   };
   isPublic: boolean;
-  createdAt: string; 
+  createdAt: string;
   updatedAt: string;
   __v: number;
 };
@@ -30,27 +31,48 @@ type Document = {
 const DocumentsPage = () => {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [fetching, setFetching] = useState<boolean>(false);
   const [errorLoading, setErrorLoading] = useState<boolean>(false);
-
+  const [showFilterbox, setShowFilterBox] = useState<boolean>(false);
+  const [selectedCouncilId, setSelectedCouncilId] = useState<string | null>(
+    null
+  );
   useEffect(() => {
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+
+    setFetching(true);
+
+    delayTimer = setTimeout(() => setLoading(true), 300);
+
     getDocuments()
-      .then(setDocuments)
+      .then(data => {
+        setDocuments(data);
+        if (data.length) setShowFilterBox(true);
+      })
       .catch(() => {
         setErrorLoading(true);
       })
       .finally(() => {
         setLoading(false);
+        setFetching(false);
+        if (delayTimer) clearTimeout(delayTimer);
       });
   }, []);
 
-  if (loading)
-    return <p className="mt-3 text-center text-black">Loading Documents...</p>;
+  if (fetching && loading) return <GrowingSpinner />;
   if (errorLoading)
     return (
-      <p className="mt-3 text-black text-center">
-        Error loading documents. Please try again later.
-      </p>
+      <ErrorAlert message="Failed to load documents. Please try again later." />
     );
+
+  const filteredDocuments = selectedCouncilId
+    ? documents.filter(document => document.council._id === selectedCouncilId)
+    : documents;
+  const uniqueCouncils = documents
+    .map(d => d.council)
+    .filter((council, index, self) => {
+      return index === self.findIndex(c => c._id === council._id);
+    });
 
   return (
     <div className="container-fluid mt-3">
@@ -64,7 +86,8 @@ const DocumentsPage = () => {
                   <h4 className="m-0 text-uppercase font-weight-bold">
                     Documents -&gt; All
                   </h4>
-                  <a download={true}
+                  <a
+                    download={true}
                     className="text-secondary font-weight-medium text-decoration-none"
                     href="#"
                   />
@@ -72,7 +95,7 @@ const DocumentsPage = () => {
               </div>
 
               <div className="col-lg-12">
-                {documents.map((doc, index) =>
+                {filteredDocuments.map((doc, index) =>
                   <div
                     key={index}
                     className="d-flex align-items-center bg-white mb-3"
@@ -83,8 +106,11 @@ const DocumentsPage = () => {
                     <div className="w-100 h-100 px-3 d-flex flex-column justify-content-center border border-left-0">
                       <div className="mb-2">
                         <a className="text-body" href="#">
-                          <small>
+                          <small className="mr-2">
                             Uploaded : {doc.createdAt}
+                          </small>
+                           <small className="ml-3 badge text-white btn-secondary">
+                            {doc.council.name}
                           </small>
                         </a>
                       </div>
@@ -111,26 +137,26 @@ const DocumentsPage = () => {
           </div>
 
           {/* Sidebar Section */}
-          <div className="col-lg-4">
-            <div className="mb-3">
-              <div className="section-title mb-0">
-                <h4 className="m-0 text-uppercase font-weight-bold">
-                  Filter By Council
-                </h4>
+          {filteredDocuments.length > 0 &&
+            showFilterbox &&
+            <div className="col-lg-4">
+              <div className="mb-3">
+                <div className="section-title mb-0">
+                  <h4 className="m-0 text-uppercase font-weight-bold">
+                    Filter By Council
+                  </h4>
+                </div>
+                <CouncilListFilter
+                  councils={uniqueCouncils}
+                  selectedCouncilId={selectedCouncilId}
+                  onSelectCouncil={setSelectedCouncilId}
+                />
               </div>
-              <Councils />
-            </div>
-          </div>
+            </div>}
         </div>
-      </div>
-      <a
-        href="#"
-        className="btn btn-primary btn-square back-to-top"
-        style={{ display: "inline" }}
-      >
-        <FaArrowUp />
-      </a>
+      <BackToTop />
     </div>
+  </div>
   );
 };
 

@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa';
 import { FaGooglePlusG } from 'react-icons/fa6';
 import "../styles/components/header.css"; 
+import Clock from './Clock';
 
 const Header = () => {
   const location = useLocation();
@@ -27,7 +28,7 @@ const Header = () => {
             <nav className="navbar navbar-expand-sm p-0">
               <ul className="navbar-nav ml-n2">
                 <li className="nav-item border-right border-secondary">
-                  <a className="nav-link text-body small" href="#">{new Date().toLocaleString()}</a>
+                  <a className="nav-link text-body small" href="#">{<Clock/>}</a>
                 </li>
                 <li className="nav-item border-right border-secondary">
                   <a className="nav-link text-body small" href="#">Advertise</a>

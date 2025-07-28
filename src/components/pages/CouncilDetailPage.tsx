@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaTag } from "react-icons/fa";
 import { useParams, Link } from "react-router-dom";
-import Councils from "../Councils";
+import { CouncilListFilter } from "../Councils";
 import { getCouncilById } from "../../services/api";
 import {image_3} from "../../assets/images";
 
@@ -144,7 +144,7 @@ const CouncilDetailPage: React.FC = () => {
                 <div className="section-title mb-0">
                   <h4 className="m-0 text-uppercase font-weight-bold">Other Councils</h4>
                 </div>
-               <Councils />
+               <CouncilListFilter />
               </div>
 
               {/* Recent Posts */}

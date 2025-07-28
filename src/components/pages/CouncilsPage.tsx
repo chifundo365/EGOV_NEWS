@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaCalendarAlt, FaArrowUp } from "react-icons/fa";
+import { FaCalendarAlt } from "react-icons/fa";
 import { getCouncils} from "../../services/api";
 import { image_1 } from "../../assets/images"
+import BackToTop from "../BackToTop";
 
 
 type Council = {
@@ -85,13 +86,7 @@ const CouncilsPage: React.FC = () => {
       </div>
 
       {/* Back to Top */}
-      <a
-        href="#"
-        className="btn btn-primary btn-square back-to-top"
-        style={{ display: "inline" }}
-      >
-        <FaArrowUp />
-      </a>
+     <BackToTop/>
     </div>
   );
 };

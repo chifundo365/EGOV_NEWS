@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { FaTag } from "react-icons/fa";
 import NoDataFound from "./NoDataFound";
+import { FiCheckSquare } from 'react-icons/fi';
+import { useState } from "react";
 
 type Council = {
   _id: string;
@@ -13,23 +15,43 @@ type props = {
   onSelectCouncil?: (councilId: string | null) => void;
 };
 
-const Councils = ({ councils, selectedCouncilId, onSelectCouncil }: props) => {
+export const CouncilListFilter = ({ councils, selectedCouncilId, onSelectCouncil }: props) => {
+  const [isClicked, setIsClicked] = useState<boolean>(false);
   return (
     <div className="bg-white border border-top-0 p-3">
       {councils?.length === 0 && (
-        <NoDataFound message="Can Not Apply a Filter Currently" />
+        <NoDataFound message="NO Data Found... Can Not Apply a Filter Currently" />
       )}
+
+      {councils && councils.length > 0 && (
+        <Link
+          to="#"
+          className="d-block p-3 w-100 text-white text-center text-decoration-none mb-3"
+          style={{ background: isClicked ? "#101627ff" : "#41444bff" }}
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            if (onSelectCouncil) onSelectCouncil(null);
+            setIsClicked(!isClicked);
+          }}
+        >
+          View All Councils <FiCheckSquare style={{ marginLeft: "5px" }} />
+        </Link>
+      )}
+      
+
       {councils?.map((council) => (
         <Link
           key={council._id}
-          to=""
+          to="#"
           className={`d-block w-100 text-white text-decoration-none mb-3 ${
-            selectedCouncilId === council._id ? "active" : ""
+            selectedCouncilId === council._id ? "bg-info" : ""
           }`}
           style={{ background: "#39569E" }}
-          onClick={() => {
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
             if (onSelectCouncil) onSelectCouncil(council._id);
-            console.log(council._id);
           }}
         >
           <div
@@ -65,4 +87,3 @@ const Councils = ({ councils, selectedCouncilId, onSelectCouncil }: props) => {
   );
 };
 
-export default Councils;

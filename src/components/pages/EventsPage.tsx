@@ -1,4 +1,4 @@
-import Councils from "../Councils";
+import { CouncilListFilter } from "../Councils";
 import { image_1, image_2, image_3, image_6 } from "../../assets/images";
 
 import { Link } from "react-router-dom";
@@ -174,7 +174,7 @@ const EventsPage = () => {
                   Filter By Council
                 </h4>
               </div>
-              <Councils />
+              <CouncilListFilter />
             </div>
 
             {/* Other Events */}
@@ -247,12 +247,12 @@ const EventsPage = () => {
         </div>
       </div>
       <a
-              href="#"
-              className="btn btn-primary btn-square back-to-top"
-              style={{ display: "inline" }}
-            >
-              <FaArrowUp />
-            </a>
+        href="#"
+        className="btn btn-primary btn-square back-to-top"
+        style={{ display: "inline" }}
+      >
+        <FaArrowUp />
+      </a>
     </div>
   );
 };

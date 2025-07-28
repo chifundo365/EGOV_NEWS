@@ -1,10 +1,11 @@
-import { FaArrowUp, FaBuilding } from "react-icons/fa6";
-import Councils from "../Councils";
+import { FaBuilding } from "react-icons/fa6";
+import { CouncilListFilter } from "../Councils";
 import { useEffect, useState } from "react";
 import { getLocalServices } from "../../services/api";
-import { GrowingSpinner } from "../spinners";
+import { GrowingSpinner } from "../Spinners";
 import ErrorAlert from "../ErrorAlert";
 import NoDataFound from "../NoDataFound";
+import BackToTop from "../BackToTop";
 
 type Council = {
   _id: string;
@@ -65,7 +66,7 @@ const LocalServicesPage: React.FC = () => {
 
   const filteredLocalServices = selectedCouncilId
     ? localServices.filter((service: LocalService) => {
-       return  service.council._id === selectedCouncilId;
+        return service.council._id === selectedCouncilId;
       })
     : localServices;
 
@@ -94,13 +95,12 @@ const LocalServicesPage: React.FC = () => {
                 </div>
               </div>
 
-              {localServices.length === 0 && (
+              {localServices.length === 0 &&
                 <div className="col-12">
                   <NoDataFound message="No Local Services Found" />
-                </div>
-              )}
+                </div>}
 
-              {filteredLocalServices.map((service: LocalService) => (
+              {filteredLocalServices.map((service: LocalService) =>
                 <div className="col-lg-12" key={service._id}>
                   <div className="d-flex align-items-center bg-white mb-3 p-3 border rounded">
                     <div
@@ -116,8 +116,7 @@ const LocalServicesPage: React.FC = () => {
                             {service.category}
                           </small>
                           <small className="ml-3 badge text-white btn-secondary">
-                            {" "}
-                            {service.council.name}
+                            {" "}{service.council.name}
                           </small>
                         </span>
                       </div>
@@ -133,7 +132,7 @@ const LocalServicesPage: React.FC = () => {
                         <i className="text-primary">
                           <small
                             dangerouslySetInnerHTML={{
-                              __html: service.description,
+                              __html: service.description
                             }}
                           />
                         </i>
@@ -157,12 +156,12 @@ const LocalServicesPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
           {/* Councils Sidebar */}
-          {showFilterbox && (
+          {showFilterbox &&
             <div className="col-lg-4">
               <div className="mb-3">
                 <div className="section-title mb-0">
@@ -170,23 +169,16 @@ const LocalServicesPage: React.FC = () => {
                     Filter By Council
                   </h4>
                 </div>
-                <Councils
+                <CouncilListFilter
                   councils={uniqueCouncils}
                   selectedCouncilId={selectedCouncilId}
-                  onSelectCouncil={(id) => setSelectedCouncilId(id)}
+                  onSelectCouncil={id => setSelectedCouncilId(id)}
                 />
               </div>
-            </div>
-          )}
+            </div>}
         </div>
       </div>
-      <a
-        href="#"
-        className="btn btn-primary btn-square back-to-top"
-        style={{ display: "inline" }}
-      >
-        <FaArrowUp />
-      </a>
+      <BackToTop />
     </div>
   );
 };
