@@ -12,7 +12,7 @@ import CouncilsPage from "./components/pages/CouncilsPage";
 import CouncilDetailPage from "./components/pages/CouncilDetailPage"
 import ContactPage from "./components/pages/ContactPage";
 import VacancyDetailPage from "./components/pages/VacanciesDetailPage";
-import Forum from "./components/Forum";
+import Forum from "./components/pages/Forum";
 
 
 function App() {

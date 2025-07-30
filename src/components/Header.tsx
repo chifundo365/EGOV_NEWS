@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   FaTwitter, 
@@ -13,14 +14,19 @@ import Clock from './Clock';
 
 const Header = () => {
   const location = useLocation();
-  
+  const [navCollapsed, setNavCollapsed] = useState(true);
+
   const isActive = (path: string ) => {
     return location.pathname === path ? 'active' : '';
   };
 
+  const handleNavToggle = () => {
+    setNavCollapsed(!navCollapsed);
+  };
+
   return (
     <>
-          {/* Topbar Start */}
+    {/* Topbar Start */}
     <header>
       <div className="container-fluid d-none d-lg-block">
         <div className="row align-items-center px-lg-5 tool-tip">
@@ -83,44 +89,55 @@ const Header = () => {
 
       {/* Navbar Start */}
       <div className="container-fluid p-0">
-        <nav className="navbar navbar-expand-lg bg-dark navbar-dark py-2 py-lg-0 px-lg-5">
+        <nav className="navbar navbar-expand-lg bg-dark navbar-dark py-2 py-lg-0 px-3">
           <Link to="/" className="navbar-brand d-block d-lg-none">
             <h1 className="m-0 display-4 text-uppercase text-body">EGOV<span className="text-secondary font-weight-normal">News</span></h1>
           </Link>
           <button 
             type="button" 
             className="navbar-toggler" 
-            data-toggle="collapse" 
-            data-target="#navbarCollapse"
             aria-label="Toggle navigation"
+            onClick={handleNavToggle}
           >
             <span className="navbar-toggler-icon"></span>
           </button>
-          <div className="collapse navbar-collapse justify-content-between px-0 px-lg-3" id="navbarCollapse">
-            <div className="navbar-nav mr-auto py-0">
-              <Link to="/" className={`nav-item nav-link ${isActive('/')}`}>Home</Link>
-              <Link to="/news" className={`nav-item nav-link ${isActive('/news')}`}>News</Link>
-              <Link to="/local_services" className={`nav-item nav-link ${isActive('/local_services')}`}>Local Services</Link>
-              <Link to="/resources" className={`nav-item nav-link ${isActive('/resources')}`}>Documents</Link>
-              <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`}>Vacancies</Link>
-              <Link to="/events" className={`nav-item nav-link ${isActive('/events')}`}>Events</Link>
-              <Link to="/councils" className={`nav-item nav-link ${isActive('/councils')}`}>Councils</Link>
-              <Link to="/forum" className={`nav-item nav-link ${isActive('/forum')}`}>Forum</Link>
+          <div
+            className={`collapse navbar-collapse justify-content-between px-0 px-lg-3${navCollapsed ? '' : ' show'}`}
+            id="navbarCollapse"
+          >
+            <div
+              className="navbar-nav mr-auto py-0"
+              style={{ minWidth: 300 }} // was 250
+            >
+              <Link to="/" className={`nav-item nav-link ${isActive('/')}`} onClick={() => setNavCollapsed(true)}>Home</Link>
+              <Link to="/news" className={`nav-item nav-link ${isActive('/news')}`} onClick={() => setNavCollapsed(true)}>News</Link>
+              <Link to="/local_services" className={`nav-item nav-link ${isActive('/local_services')}`} onClick={() => setNavCollapsed(true)}>Local Services</Link>
+              <Link to="/resources" className={`nav-item nav-link ${isActive('/resources')}`} onClick={() => setNavCollapsed(true)}>Documents</Link>
+              <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`} onClick={() => setNavCollapsed(true)}>Vacancies</Link>
+              <Link to="/events" className={`nav-item nav-link ${isActive('/events')}`} onClick={() => setNavCollapsed(true)}>Events</Link>
+              <Link to="/councils" className={`nav-item nav-link ${isActive('/councils')}`} onClick={() => setNavCollapsed(true)}>Councils</Link>
+              <Link to="/forum" className={`nav-item nav-link ${isActive('/forum')}`} onClick={() => setNavCollapsed(true)}>Forum</Link>
             </div>
+            {/* Search bar for large devices */}
             <div className="input-group ml-auto d-none d-lg-flex" style={{ width: '100%', maxWidth: '300px' }}>
               <input type="text" className="form-control border-0" placeholder="Keyword" />
-              <div className="input-group-append">
-                <button className="input-group-text bg-primary text-dark border-0 px-3">
-                  <FaSearch />
-                </button>
-              </div>
+              <button className="input-group-text bg-primary text-dark border-0 px-3" type="button">
+                <FaSearch />
+              </button>
+            </div>
+            {/* Search bar for small devices */}
+            <div className="input-group mt-3 d-flex d-lg-none w-100">
+              <input type="text" className="form-control border-0" placeholder="Keyword" />
+              <button className="input-group-text bg-primary text-dark border-0 px-3" type="button">
+                <FaSearch />
+              </button>
             </div>
           </div>
         </nav>
-          </div>
-    </header>
+      </div>
       {/* Navbar End */}
-    </>
+    </header>
+  </>
   );
 };
 

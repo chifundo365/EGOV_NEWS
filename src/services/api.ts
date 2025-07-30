@@ -124,3 +124,9 @@ export const getVacancyById = async (vacancyId: string) => {
 export const getLocalServices = async () => {
   return await fetchData("services");
 };
+
+
+// forum posts
+export const getForumPosts = async () => {
+  return await fetchData("posts");
+};
