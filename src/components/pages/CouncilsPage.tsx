@@ -39,6 +39,16 @@ const CouncilsPage: React.FC = () => {
   return (
     <div className="container-fluid mt-3">
       <div className="container">
+        {/* Page Title */}
+        <div className="row">
+          <div className="col-lg-12 mb-3">
+            <div className="section-title">
+              <h4 className="m-0 text-uppercase font-weight-bold text-primary">
+               ALL Councils
+              </h4>
+            </div>
+          </div>
+        </div>
         <div className="row">
           <div className="col-lg-12">
             {councils.map(council =>
@@ -47,14 +57,14 @@ const CouncilsPage: React.FC = () => {
                   <div className="col-md-6 h-100 px-0">
                     <img
                       className="img-fluid h-90"
-                      src={!council.image? image_1 : council.image}
+                      src={!council.image ? image_1 : council.image}
                       alt={council.name}
                       style={{ objectFit: "cover" }}
                     />
                   </div>
                   <div className="col-md-6 d-flex flex-column border bg-white h-100 px-0">
                     <div className="mt-5 p-4">
-                                <div className="mb-2
+                      <div className="mb-2
                       ">
                         <Link className="badge badge-primary text-uppercase font-weight-semi-bold p-2 mr-2" to={`/councils/${council._id}`}>View</Link>
 

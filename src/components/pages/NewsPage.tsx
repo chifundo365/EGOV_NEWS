@@ -3,11 +3,11 @@ import { Link } from "react-router-dom";
 import { FaEye, FaComment, FaUserCircle } from "react-icons/fa";
 import { image_6 } from "../../assets/images";
 import { getNews } from "../../services/api";
-import { GrowingSpinner } from "../Spinners";
 import ErrorAlert from "../ErrorAlert";
 import NoDataFound from "../NoDataFound";
 import { CouncilListFilter } from "../Councils";
 import BackToTop from "../BackToTop";
+import { GrowingSpinner } from "../Spinners";
 
 type Council = {
   _id: string;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   FaTwitter, 
@@ -135,6 +135,24 @@ const Header = () => {
                 <FaSearch />
               </button>
             </div>
+            {/* Topbar links for small devices */}
+            <ul className="navbar-nav mt-3 d-lg-none w-100">
+              <li className="nav-item border-bottom border-secondary">
+                <span className="nav-link text-body small">{<Clock />}</span>
+              </li>
+              <li className="nav-item border-bottom border-secondary">
+                <a className="nav-link text-body small" href="#">Advertise</a>
+              </li>
+              <li className="nav-item border-bottom border-secondary">
+                <Link className="nav-link text-body small" to="/contact">Contact</Link>
+              </li>
+              <li className="nav-item border-bottom border-secondary">
+                <Link className="nav-link text-body small" to="/login">Login</Link>
+              </li>
+              <li className="nav-item">
+                <Link className="nav-link text-body small" to="/register">Register</Link>
+              </li>
+            </ul>
           </div>
         </nav>
       </div>
