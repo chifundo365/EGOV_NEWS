@@ -11,8 +11,8 @@ import EventsPage from "./components/pages/EventsPage";
 import CouncilsPage from "./components/pages/CouncilsPage";
 import CouncilDetailPage from "./components/pages/CouncilDetailPage"
 import ContactPage from "./components/pages/ContactPage";
-import JobApplicationPage from "./components/pages/JobApplicationPage";
 import VacancyDetailPage from "./components/pages/VacanciesDetailPage";
+import Forum from "./components/Forum";
 
 
 function App() {
@@ -46,60 +46,13 @@ function App() {
     randomEvents: [],
   };
 
-  const dummyProps = {
-    news: [
-      {
-        id: 1,
-        image: "https://via.placeholder.com/800x500",
-        news_title: "Sample News Title One",
-        content: "<p>This is the content of the news item one.</p>",
-        created_at: "2025-06-09T12:00:00Z",
-        council: "Lilongwe"
-      },
-      {
-        id: 2,
-        image: "https://via.placeholder.com/800x500",
-        news_title: "Sample News Title Two",
-        content: "<p>This is the content of the news item two.</p>",
-        created_at: "2025-06-08T10:30:00Z",
-        council: "Blantyre"
-      }
-    ],
-    councils: [
-      {
-        id: 1,
-        council_name: "Lilongwe"
-      },
-      {
-        id: 2,
-        council_name: "Blantyre"
-      }
-    ],
-    randomnews: [
-      {
-        id: 3,
-        image: "https://via.placeholder.com/150",
-        news_title: "Random News A",
-        created_at: "2025-06-07T09:00:00Z",
-        council: "Mzuzu"
-      },
-      {
-        id: 4,
-        image: "https://via.placeholder.com/150",
-        news_title: "Random News B",
-        created_at: "2025-06-06T08:00:00Z",
-        council: "Zomba"
-      }
-    ]
-  };
-
   return (
     <>
       {!hideLayout && <Header />}
       <main>
         <Routes>
           <Route path="/" element={<HomePage {...dummyData} />} />
-          <Route path="/news" element={<NewsPage {...dummyProps} />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="/local_services" element={<LocalServicesPage />} />
           <Route path="/resources" element={<DocumentsPage />} />
           <Route path="/events" element={<EventsPage />} />
@@ -113,6 +66,8 @@ function App() {
           <Route path="/vacancies" element={<GrantsPage />} />
           <Route path="/vacancies/:id" element={<VacancyDetailPage />} />
 
+
+          <Route path="/forum" element={<Forum />} />
         </Routes>
       </main>
 

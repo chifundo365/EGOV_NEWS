@@ -105,7 +105,7 @@ const Header = () => {
               <Link to="/vacancies" className={`nav-item nav-link ${isActive('/vacancies')}`}>Vacancies</Link>
               <Link to="/events" className={`nav-item nav-link ${isActive('/events')}`}>Events</Link>
               <Link to="/councils" className={`nav-item nav-link ${isActive('/councils')}`}>Councils</Link>
-              <Link to="/contact" className={`nav-item nav-link ${isActive('/contact')}`}>Contact</Link>
+              <Link to="/forum" className={`nav-item nav-link ${isActive('/forum')}`}>Forum</Link>
             </div>
             <div className="input-group ml-auto d-none d-lg-flex" style={{ width: '100%', maxWidth: '300px' }}>
               <input type="text" className="form-control border-0" placeholder="Keyword" />

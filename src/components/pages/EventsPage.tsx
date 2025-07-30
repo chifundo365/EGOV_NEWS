@@ -12,6 +12,7 @@ import {
   FaUser
 } from "react-icons/fa";
 import { FaArrowUp } from "react-icons/fa6";
+import BackToTop from "../BackToTop";
 
 const EventsPage = () => {
   // Sample data - replace with your actual data source
@@ -246,13 +247,7 @@ const EventsPage = () => {
           </div>
         </div>
       </div>
-      <a
-        href="#"
-        className="btn btn-primary btn-square back-to-top"
-        style={{ display: "inline" }}
-      >
-        <FaArrowUp />
-      </a>
+     <BackToTop />
     </div>
   );
 };

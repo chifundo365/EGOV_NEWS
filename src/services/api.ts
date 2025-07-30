@@ -24,74 +24,79 @@ export const getCouncilById = async (councilId: string) => {
 };
 
 //Documents
+// Documents
 export const getDocuments = async () => {
-  return [
-    {
-      _id: "1a2b3c4d5e6f",
-      title: "Annual Budget Report",
-      description: "Detailed financial budget for the fiscal year.",
-      fileUrl: "https://example.com/files/budget-report.pdf",
-      fileType: "pdf",
-      fileSize: 1048576, // 1 MB
-      council: {
-        _id: "council001",
-        name: "Lilongwe City Council"
-      },
-      uploadedBy: {
-        _id: "user001",
-        userName: "Chifundo Biziweck",
-        userEmail: "chifundo@example.com"
-      },
-      isPublic: true,
-      createdAt: "2025-07-01T10:00:00.000Z",
-      updatedAt: "2025-07-01T10:00:00.000Z",
-      __v: 0
-    },
-    {
-      _id: "2b3c4d5e6f7g",
-      title: "Environmental Impact Assessment",
-      description: "Assessment report for new road construction.",
-      fileUrl: "https://example.com/files/environment-report.docx",
-      fileType: "docx",
-      fileSize: 2097152, // 2 MB
-      council: {
-        _id: "council002",
-        name: "Blantyre City Council"
-      },
-      uploadedBy: {
-        _id: "user002",
-        userName: "Grace Phiri",
-        userEmail: "grace@example.com"
-      },
-      isPublic: false,
-      createdAt: "2025-07-05T15:30:00.000Z",
-      updatedAt: "2025-07-06T08:45:00.000Z",
-      __v: 0
-    },
-    {
-      _id: "3c4d5e6f7g8h",
-      title: "Water Sanitation Guidelines",
-      description: "New guidelines on rural water sanitation projects.",
-      fileUrl: "https://example.com/files/sanitation-guidelines.xlsx",
-      fileType: "xlsx",
-      fileSize: 524288, // 512 KB
-      council: {
-        _id: "council003",
-        name: "Mzuzu City Council"
-      },
-      uploadedBy: {
-        _id: "user003",
-        userName: "John Banda",
-        userEmail: "john@example.com"
-      },
-      isPublic: true,
-      createdAt: "2025-06-20T09:15:00.000Z",
-      updatedAt: "2025-06-21T12:00:00.000Z",
-      __v: 0
-    }
-  ];
-  return await fetchData("documents");
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve([
+        {
+          _id: "1a2b3c4d5e6f",
+          title: "Annual Budget Report",
+          description: "Detailed financial budget for the fiscal year.",
+          fileUrl: "https://example.com/files/budget-report.pdf",
+          fileType: "pdf",
+          fileSize: 1048576,
+          council: {
+            _id: "council001",
+            name: "Lilongwe City Council"
+          },
+          uploadedBy: {
+            _id: "user001",
+            userName: "Chifundo Biziweck",
+            userEmail: "chifundo@example.com"
+          },
+          isPublic: true,
+          createdAt: "2025-07-01T10:00:00.000Z",
+          updatedAt: "2025-07-01T10:00:00.000Z",
+          __v: 0
+        },
+        {
+          _id: "2b3c4d5e6f7g",
+          title: "Environmental Impact Assessment",
+          description: "Assessment report for new road construction.",
+          fileUrl: "https://example.com/files/environment-report.docx",
+          fileType: "docx",
+          fileSize: 2097152,
+          council: {
+            _id: "council002",
+            name: "Blantyre City Council"
+          },
+          uploadedBy: {
+            _id: "user002",
+            userName: "Grace Phiri",
+            userEmail: "grace@example.com"
+          },
+          isPublic: false,
+          createdAt: "2025-07-05T15:30:00.000Z",
+          updatedAt: "2025-07-06T08:45:00.000Z",
+          __v: 0
+        },
+        {
+          _id: "3c4d5e6f7g8h",
+          title: "Water Sanitation Guidelines",
+          description: "New guidelines on rural water sanitation projects.",
+          fileUrl: "https://example.com/files/sanitation-guidelines.xlsx",
+          fileType: "xlsx",
+          fileSize: 524288,
+          council: {
+            _id: "council003",
+            name: "Mzuzu City Council"
+          },
+          uploadedBy: {
+            _id: "user003",
+            userName: "John Banda",
+            userEmail: "john@example.com"
+          },
+          isPublic: true,
+          createdAt: "2025-06-20T09:15:00.000Z",
+          updatedAt: "2025-06-21T12:00:00.000Z",
+          __v: 0
+        }
+      ]);
+    }, 5000); // Simulate network delay
+  });
 };
+
 
 export const getDocumentsById = async (documentId: string) => {
   return await fetchData(`documents/${documentId}`);

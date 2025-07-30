@@ -17,13 +17,14 @@ type props = {
 
 export const CouncilListFilter = ({ councils, selectedCouncilId, onSelectCouncil }: props) => {
   const [isClicked, setIsClicked] = useState<boolean>(false);
+  const [visible, setVisible] = useState<boolean>(false)
   return (
     <div className="bg-white border border-top-0 p-3">
       {councils?.length === 0 && (
         <NoDataFound message="NO Data Found... Can Not Apply a Filter Currently" />
       )}
 
-      {councils && councils.length > 0 && (
+      {councils && councils.length > 0 && visible && (
         <Link
           to="#"
           className="d-block p-3 w-100 text-white text-center text-decoration-none mb-3"
@@ -33,9 +34,10 @@ export const CouncilListFilter = ({ councils, selectedCouncilId, onSelectCouncil
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (onSelectCouncil) onSelectCouncil(null);
             setIsClicked(!isClicked);
+            setVisible(false);
           }}
         >
-          View All Councils <FiCheckSquare style={{ marginLeft: "5px" }} />
+          View All <FiCheckSquare style={{ marginLeft: "5px" }} />
         </Link>
       )}
       
@@ -52,6 +54,7 @@ export const CouncilListFilter = ({ councils, selectedCouncilId, onSelectCouncil
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (onSelectCouncil) onSelectCouncil(council._id);
+            setVisible(true);
           }}
         >
           <div
