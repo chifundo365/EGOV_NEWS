@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaComment, FaUserCircle } from "react-icons/fa";
 import { Button, Form } from "react-bootstrap";
+import { GrowingSpinner } from "../Spinners";
 
 // --- Types ---
 export type Council = {
@@ -66,9 +67,41 @@ const dummyPosts: ForumPost[] = [
 
 // --- Main Component ---
 const Forum = () => {
-  const [posts, setPosts] = useState<ForumPost[]>(dummyPosts);
+  const [posts, setPosts] = useState<ForumPost[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [fetching, setFetching] = useState<boolean>(false);
+  const [errorLoading, setErrorLoading] = useState<boolean>(false);
   const [newPostTitle, setNewPostTitle] = useState("");
   const [newPostContent, setNewPostContent] = useState("");
+
+  useEffect(() => {
+    let delayTimer: ReturnType<typeof setTimeout> | null = null;
+    setFetching(true);
+
+    delayTimer = setTimeout(() => setLoading(true), 300);
+
+    // Simulate fetching posts (replace with real API call if needed)
+    setTimeout(() => {
+      setPosts(dummyPosts);
+      setFetching(false);
+      setLoading(false);
+      if (delayTimer) clearTimeout(delayTimer);
+    }, 800);
+  }, []);
+
+  if (fetching && loading)
+    return (
+     <GrowingSpinner/>
+    );
+
+  if (errorLoading)
+    return (
+      <div className="container my-5">
+        <div className="alert alert-danger">
+          Failed to load forum posts. Please try again later.
+        </div>
+      </div>
+    );
 
   const handleCreatePost = () => {
     if (!newPostContent.trim() || !newPostTitle.trim()) return;

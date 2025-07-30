@@ -13,6 +13,8 @@ import CouncilDetailPage from "./components/pages/CouncilDetailPage"
 import ContactPage from "./components/pages/ContactPage";
 import VacancyDetailPage from "./components/pages/VacanciesDetailPage";
 import Forum from "./components/pages/Forum";
+import LoginPage from "./components/pages/LoginPage";
+import RegisterPage from "./components/pages/RegisterPage";
 
 
 function App() {
@@ -68,7 +70,11 @@ function App() {
 
 
           <Route path="/forum" element={<Forum />} />
+
+          <Route path="/login" element={<LoginPage/>} />
+          <Route path="/register" element={<RegisterPage/>} />
         </Routes>
+
       </main>
 
       {!hideLayout && <Footer />}
